@@ -14,6 +14,10 @@
   --color-brand-700: #0f766e;
   --color-brand-800: #115e59;
   --color-brand-900: #134e4a;
+
+  /* Soya chuqurligi: kartalar/panellar uchun yagona shkala */
+  --shadow-panel: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+  --shadow-panel-lg: 0 4px 10px -2px rgb(15 23 42 / 0.08), 0 2px 6px -2px rgb(15 23 42 / 0.05);
 }
 
 @layer base {
@@ -26,4 +30,16 @@
   #root {
     @apply h-full;
   }
+  /* Butun ilova bo'yicha bir xil scrollbar ko'rinishi */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-300) transparent;
+  }
+}
+
+@utility shadow-panel {
+  box-shadow: var(--shadow-panel);
+}
+@utility shadow-panel-lg {
+  box-shadow: var(--shadow-panel-lg);
 }
