@@ -48,9 +48,9 @@ export function AppShell() {
               to={firstChildTo}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-all',
+                'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors',
                 isGroupActive
-                  ? 'bg-brand-600 text-white shadow-sm'
+                  ? 'bg-brand-600 text-white shadow-panel'
                   : 'text-slate-300 hover:bg-slate-800/80 hover:text-white',
               )}
             >
@@ -103,8 +103,10 @@ export function AppShell() {
     <div className="flex h-full">
       {/* Desktop sidebar */}
       <aside className="hidden h-full min-h-0 w-60 shrink-0 flex-col bg-slate-900 text-slate-200 lg:flex">
-        <div className="flex h-14 items-center gap-2 px-4 text-lg font-bold text-white">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-brand-600">S</span>
+        <div className="flex h-14 items-center gap-2 border-b border-slate-800 px-4 text-lg font-bold text-white">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-brand-600 shadow-panel">
+            S
+          </span>
           {t('app')}
         </div>
         {nav}
@@ -134,7 +136,7 @@ export function AppShell() {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-4">
+        <header className="relative z-20 flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-4 shadow-panel">
           <button
             type="button"
             className="rounded p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden"
@@ -218,7 +220,9 @@ function NavItemLink({
       aria-current={active ? 'page' : undefined}
       className={cn(
         'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-        active ? 'bg-brand-700 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white',
+        active
+          ? 'bg-brand-600 text-white shadow-panel'
+          : 'text-slate-300 hover:bg-slate-800 hover:text-white',
       )}
     >
       <Icon className="size-4 shrink-0" />

@@ -36,9 +36,9 @@ export function DataTable<T>({
   const showSkeleton = loading && !rows?.length
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-panel">
       <table className="min-w-full divide-y divide-slate-200 text-sm">
-        <thead className="bg-slate-50">
+        <thead className="sticky top-0 z-10 bg-slate-50">
           <tr>
             {columns.map((col) => (
               <th
@@ -77,7 +77,10 @@ export function DataTable<T>({
               <tr
                 key={rowKey(row)}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
-                className={cn(onRowClick && 'cursor-pointer hover:bg-brand-50/60')}
+                className={cn(
+                  'transition-colors',
+                  onRowClick ? 'cursor-pointer hover:bg-brand-50/60' : 'hover:bg-slate-50/80',
+                )}
               >
                 {columns.map((col) => (
                   <td key={col.key} className={cn('px-4 py-2.5 align-middle', col.className)}>
