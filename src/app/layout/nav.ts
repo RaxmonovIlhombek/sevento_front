@@ -116,8 +116,18 @@ export const navItems: NavItem[] = [
     labelKey: 'accountStatement',
     icon: ScrollText,
     children: [
-      { to: '/account-statement', labelKey: 'accountStatement', icon: ClipboardList, capability: 'account-statement.view' },
-      { to: '/account-statement/customers', labelKey: 'customerCards', icon: Users, capability: 'account-statement.view' },
+      {
+        to: '/account-statement',
+        labelKey: 'accountStatement',
+        icon: ClipboardList,
+        capability: 'account-statement.view',
+      },
+      {
+        to: '/account-statement/customers',
+        labelKey: 'customerCards',
+        icon: Users,
+        capability: 'account-statement.view',
+      },
     ],
   },
 
@@ -393,3 +403,4 @@ export function activeNavPath(pathname: string, items: NavItem[]): string | null
   visit(items)
   return best
 }
+
