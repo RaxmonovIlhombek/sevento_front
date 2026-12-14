@@ -2,7 +2,7 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm install
+RUN npm ci
 COPY . .
 # VITE_API_URL bo'sh — brauzer joriy sayt orqali /api/v1 ga murojaat qiladi (Nginx proxy)
 RUN npm run build
