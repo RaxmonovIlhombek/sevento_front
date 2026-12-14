@@ -403,4 +403,3 @@ export function activeNavPath(pathname: string, items: NavItem[]): string | null
   visit(items)
   return best
 }
-
