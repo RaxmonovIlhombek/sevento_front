@@ -43,7 +43,7 @@ export function CustomerCardView({ card }: { card: CustomerCard }) {
               {formatMoney(card.outstanding_debt)}
             </div>
           </div>
-          <Badge variant={debt > 0 ? 'destructive' : 'secondary'}>
+          <Badge tone={debt > 0 ? 'danger' : 'neutral'}>
             {debt > 0 ? 'Qarzdor' : 'Qarzi yo‘q'}
           </Badge>
         </div>
