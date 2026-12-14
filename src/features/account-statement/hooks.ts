@@ -2,9 +2,10 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
 import { accountStatementApi } from './api'
 import type { CustomerCardListItem } from './types'
+import type { ListParams } from '@/shared/api/types'
 import type { PaginatedResponse } from './api'
 
-export function useAccountStatementCustomers(params: object, enabled = true) {
+export function useAccountStatementCustomers(params: ListParams, enabled = true) {
   return useQuery<PaginatedResponse<CustomerCardListItem>>({
     queryKey: ['account-statement', 'customers', params],
     queryFn: () => accountStatementApi.customers(params),
@@ -14,10 +15,11 @@ export function useAccountStatementCustomers(params: object, enabled = true) {
 }
 
 export function useCustomerCard(id: number | string | null | undefined, branch?: number | null) {
+  const customerId = id
   return useQuery({
-    queryKey: ['account-statement', 'customer-card', id, branch],
-    queryFn: () => accountStatementApi.customerCard(id, { branch }),
-    enabled: id !== null && id !== undefined && id !== '',
+    queryKey: ['account-statement', 'customer-card', customerId, branch],
+    queryFn: () => accountStatementApi.customerCard(customerId as number | string, { branch }),
+    enabled: customerId !== null && customerId !== undefined && customerId !== '',
   })
 }
 
