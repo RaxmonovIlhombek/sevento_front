@@ -79,7 +79,12 @@ export function AccountStatementPage() {
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="account-statement-branch" className="text-xs font-medium text-slate-600">Filial</label>
+            <label
+              htmlFor="account-statement-branch"
+              className="text-xs font-medium text-slate-600"
+            >
+              Filial
+            </label>
             <Select
               id="account-statement-branch"
               value={filters.branch?.toString() ?? ''}
@@ -95,7 +100,12 @@ export function AccountStatementPage() {
             </Select>
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="account-statement-date-from" className="text-xs font-medium text-slate-600">Boshlanish sanasi</label>
+            <label
+              htmlFor="account-statement-date-from"
+              className="text-xs font-medium text-slate-600"
+            >
+              Boshlanish sanasi
+            </label>
             <Input
               id="account-statement-date-from"
               type="date"
@@ -105,7 +115,12 @@ export function AccountStatementPage() {
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="account-statement-date-to" className="text-xs font-medium text-slate-600">Tugash sanasi</label>
+            <label
+              htmlFor="account-statement-date-to"
+              className="text-xs font-medium text-slate-600"
+            >
+              Tugash sanasi
+            </label>
             <Input
               id="account-statement-date-to"
               type="date"
