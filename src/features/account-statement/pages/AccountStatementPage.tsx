@@ -1,30 +1,27 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import type { Operation } from '../types'
-import { useAccountStatementCustomers } from '../hooks'
-import { useStatement } from '../hooks'
-import { useOperations } from '../hooks'
-import { useBranches } from '@/features/settings/api/branches.api'
+import type { CustomerCardListItem, Operation } from '../types'
+import {
+  useAccountStatementCustomers,
+  useOperations,
+  useStatement,
+} from '../hooks'
+import { useAllBranches } from '@/features/settings'
 import { useAccountStatementStore } from '../store'
 import { CustomerCardView } from '../components/CustomerCard'
 import { StatementSummary } from '../components/StatementSummary'
 import { OperationsTable } from '../components/OperationsTable'
-import { InvoiceModal } from '../components/InvoiceModal'
 import {
   Button,
   Card,
   Combobox,
   Input,
-  Modal,
   Select,
 } from '@/shared/ui'
 
 export function AccountStatementPage() {
   const { t } = useTranslation('account-statement')
   const navigate = useNavigate()
-  const [invoice, setInvoice] = useState<import('../types').Invoice | null>(null)
-  const [invoiceOpen, setInvoiceOpen] = useState(false)
 
   const filters = useAccountStatementStore((s) => s.filters)
   const setFilters = useAccountStatementStore((s) => s.setFilters)
@@ -33,8 +30,8 @@ export function AccountStatementPage() {
     { search: '', page: 1, page_size: 50 },
     true
   )
-  const branches = useBranches({ page_size: 100 })
-  const branchList = branches.data?.results ?? []
+  const branches = useAllBranches()
+  const branchList = branches.data ?? []
 
   const statement = useStatement({
     customer: filters.customer ?? 0,
@@ -54,11 +51,6 @@ export function AccountStatementPage() {
     ? customers.data
     : (customers.data?.results ?? [])
   const customer = customerData.find((c) => c.id === filters.customer) ?? null
-
-  const handleCustomerSelect = (value: string) => {
-    const id = Number(value)
-    setFilters({ customer: Number.isNaN(id) ? null : id })
-  }
 
   const handleOpenInvoice = (op: Operation) => {
     if (op.document_type === 'sale' && op.document_id) {
@@ -127,7 +119,9 @@ export function AccountStatementPage() {
             <Button
               variant="secondary"
               className="w-full"
-              onClick={() => setFilters({ customer: null, branch: null, date_from: null, date_to: null })}
+              onClick={() =>
+                setFilters({ customer: null, branch: null, date_from: null, date_to: null })
+              }
             >
               Tozalash
             </Button>
@@ -137,10 +131,12 @@ export function AccountStatementPage() {
 
       {filters.customer && (
         <>
-          <CustomerCardView card={customer as import('../types').CustomerCardListItem} />
+          <CustomerCardView card={customer as CustomerCardListItem} />
 
           {statement.isPending ? (
-            <div className="h-32 flex items-center justify-center"><span className="text-slate-500">{t('loading')}</span></div>
+            <div className="h-32 flex items-center justify-center">
+              <span className="text-slate-500">{t('loading')}</span>
+            </div>
           ) : (
             <Card className="p-4">
               <StatementSummary statement={statement.data!} />
@@ -161,12 +157,6 @@ export function AccountStatementPage() {
               onRowClick={handleOpenInvoice}
             />
           </Card>
-
-          <InvoiceModal
-            open={invoiceOpen}
-            invoice={invoice}
-            onClose={() => setInvoiceOpen(false)}
-          />
         </>
       )}
 
