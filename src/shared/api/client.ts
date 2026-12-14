@@ -215,7 +215,10 @@ export const api = {
 
 /** Mutatsiyalar uchun Idempotency-Key (tarmoq uzilib qayta yuborilsa ikkinchi hujjat yaratilmaydi). */
 export function newIdempotencyKey(): string {
-  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
-    ? crypto.randomUUID()
-    : `${Date.now()}-${Math.random().toString(16).slice(2)}`
+  if (typeof crypto === 'undefined') {
+    throw new Error('Cryptographic randomness is required for idempotency keys')
+  }
+  if ('randomUUID' in crypto) return crypto.randomUUID()
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
 }
