@@ -66,8 +66,9 @@ export function AccountStatementPage() {
       <Card className="p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5 items-end">
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-medium text-slate-600">Mijoz</label>
+            <span className="text-xs font-medium text-slate-600">Mijoz</span>
             <Combobox
+              aria-label="Mijoz"
               value={customer}
               onChange={(c) => setFilters({ customer: c ? c.id : null })}
               options={customerData}
@@ -78,8 +79,9 @@ export function AccountStatementPage() {
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-medium text-slate-600">Filial</label>
+            <label htmlFor="account-statement-branch" className="text-xs font-medium text-slate-600">Filial</label>
             <Select
+              id="account-statement-branch"
               value={filters.branch?.toString() ?? ''}
               onChange={(e) => setFilters({ branch: Number(e.target.value) || null })}
               className="w-full"
@@ -93,8 +95,9 @@ export function AccountStatementPage() {
             </Select>
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-medium text-slate-600">Boshlanish sanasi</label>
+            <label htmlFor="account-statement-date-from" className="text-xs font-medium text-slate-600">Boshlanish sanasi</label>
             <Input
+              id="account-statement-date-from"
               type="date"
               value={filters.date_from ?? ''}
               onChange={(e) => setFilters({ date_from: e.target.value || null })}
@@ -102,8 +105,9 @@ export function AccountStatementPage() {
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-medium text-slate-600">Tugash sanasi</label>
+            <label htmlFor="account-statement-date-to" className="text-xs font-medium text-slate-600">Tugash sanasi</label>
             <Input
+              id="account-statement-date-to"
               type="date"
               value={filters.date_to ?? ''}
               onChange={(e) => setFilters({ date_to: e.target.value || null })}
