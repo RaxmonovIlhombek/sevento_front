@@ -21,7 +21,7 @@ const initial: StatementFilters = {
 
 export const useAccountStatementStore = create<AccountStatementStore>((set) => ({
   filters: initial,
-  setFilters: (partial) =>
-    set((state) => ({ filters: { ...state.filters, ...partial } })),
+  setFilters: (partial) => set((state) => ({ filters: { ...state.filters, ...partial } })),
   resetFilters: () => set({ filters: initial }),
 }))
+
