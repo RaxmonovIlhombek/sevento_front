@@ -85,7 +85,7 @@ export function DealsPage() {
           {rows.map((d) => (
             <tr key={d.id}>
               <td className="border px-2">{d.name}</td>
-              <td className="border px-2">{STAGE_LABEL[d.stage] ?? d.stage}</td>
+              <td className="border px-2">{STAGE_LABEL[d.stage ?? ''] ?? d.stage ?? ''}</td>
               <td className="border px-2">{formatMoney(d.amount, '$')}</td>
             </tr>
           ))}
