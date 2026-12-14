@@ -1,11 +1,11 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
 import { accountStatementApi } from './api'
-import { queryKeys } from '@/shared/api/queryKeys'
+import type { CustomerCardListItem } from './types'
 import type { PaginatedResponse } from './api'
 
 export function useAccountStatementCustomers(params: object, enabled = true) {
-  return useQuery<PaginatedResponse<import('./types').CustomerCardListItem>>({
+  return useQuery<PaginatedResponse<CustomerCardListItem>>({
     queryKey: ['account-statement', 'customers', params],
     queryFn: () => accountStatementApi.customers(params),
     placeholderData: keepPreviousData,
