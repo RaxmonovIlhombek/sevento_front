@@ -14,7 +14,7 @@ export function adminPassword(): string {
 }
 
 /** Har ishga tushirishga yangi parol — test foydalanuvchilari uchun. */
-export const PASSWORD = `E2e-${Math.random().toString(36).slice(2, 10)}-${Date.now() % 1000}`
+export const PASSWORD = `E2e-${crypto.randomUUID()}`
 
 /** Har test uchun noyob qo'shimcha (kod, SKU, nomlar). */
 export const uniq = () => Date.now().toString().slice(-5)
