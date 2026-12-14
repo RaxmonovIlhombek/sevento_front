@@ -206,7 +206,8 @@ export const api = {
   blob: (path: string, query?: QueryParams) =>
     request<Blob>(path, { query, method: 'GET', responseType: 'blob' }),
   /** Fayl nomi bilan (Content-Disposition) — yuklab olish uchun. */
-  file: (path: string) => request<FileOrJson<never>>(path, { method: 'GET', responseType: 'auto' }),
+  file: (path: string, query?: QueryParams) =>
+    request<FileOrJson<never>>(path, { query, method: 'GET', responseType: 'auto' }),
   /** POST → fayl yoki JSON (masalan og'ir hisobot fonda: 202). */
   postFileOrJson: <T>(path: string, body?: unknown) =>
     request<FileOrJson<T>>(path, { body, method: 'POST', responseType: 'auto' }),
