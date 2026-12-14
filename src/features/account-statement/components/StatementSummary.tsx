@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next'
 import type { Statement } from '../types'
 import { formatMoney } from '../lib/format'
 import { Card } from '@/shared/ui'
@@ -17,7 +16,9 @@ export function StatementSummary({ statement }: { statement: Statement }) {
       </div>
       <div className="flex flex-col gap-1">
         <span className="text-xs text-slate-500">To‘lagan pullari</span>
-        <span className="text-lg font-semibold tabular-nums text-emerald-700">{formatMoney(statement.total_payments)}</span>
+        <span className="text-lg font-semibold tabular-nums text-emerald-700">
+          {formatMoney(statement.total_payments)}
+        </span>
       </div>
       <div className="flex flex-col gap-1">
         <span className="text-xs text-slate-500">Qaytargan tovarlari</span>
