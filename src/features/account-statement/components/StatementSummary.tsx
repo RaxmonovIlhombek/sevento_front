@@ -47,4 +47,3 @@ export function StatementSummary({ statement }: { statement: Statement }) {
     </Card>
   )
 }
-
