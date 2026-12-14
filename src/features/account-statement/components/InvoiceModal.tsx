@@ -113,4 +113,3 @@ export function InvoiceModal({ open, invoice, onClose, onPrint }: InvoiceModalPr
     </Modal>
   )
 }
-
