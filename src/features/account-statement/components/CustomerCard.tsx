@@ -51,4 +51,3 @@ export function CustomerCardView({ card }: { card: CustomerCard }) {
     </Card>
   )
 }
-
