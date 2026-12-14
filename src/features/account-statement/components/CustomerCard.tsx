@@ -22,7 +22,9 @@ export function CustomerCardView({ card }: { card: CustomerCard }) {
           {card.total_sales !== undefined && (
             <div className="text-right">
               <div className="text-xs text-slate-500">Olgan tovarlari</div>
-              <div className="text-sm font-semibold tabular-nums">{formatMoney(card.total_sales)}</div>
+              <div className="text-sm font-semibold tabular-nums">
+                {formatMoney(card.total_sales)}
+              </div>
             </div>
           )}
           {card.total_payments !== undefined && (
@@ -35,7 +37,9 @@ export function CustomerCardView({ card }: { card: CustomerCard }) {
           )}
           <div className="text-right">
             <div className="text-xs text-slate-500">Joriy qarzdorlik</div>
-            <div className={`text-base font-semibold tabular-nums ${debt > 0 ? 'text-red-700' : 'text-emerald-700'}`}>
+            <div
+              className={`text-base font-semibold tabular-nums ${debt > 0 ? 'text-red-700' : 'text-emerald-700'}`}
+            >
               {formatMoney(card.outstanding_debt)}
             </div>
           </div>
@@ -47,3 +51,4 @@ export function CustomerCardView({ card }: { card: CustomerCard }) {
     </Card>
   )
 }
+
