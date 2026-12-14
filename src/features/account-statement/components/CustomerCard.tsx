@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next'
 import type { CustomerCard } from '../types'
 import { formatMoney } from '../lib/format'
 import { Card, Badge } from '@/shared/ui'
