@@ -37,7 +37,12 @@ export const accountStatementApi = {
 
   /** Hisobot Excel (blob). */
   statementExcel: (params: StatementFilters) =>
-    api.file('/account-statement/statement/excel/', params),
+    api.file('/account-statement/statement/excel/', {
+      customer: params.customer,
+      branch: params.branch,
+      date_from: params.date_from,
+      date_to: params.date_to,
+    }),
 }
 
 export interface PaginatedResponse<T> {
