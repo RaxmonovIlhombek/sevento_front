@@ -33,8 +33,7 @@ export const accountStatementApi = {
   invoice: (id: number | string) => api.get<Invoice>(`/account-statement/invoices/${id}/`),
 
   /** Faktura PDF (blob). */
-  invoicePdf: (id: number | string) =>
-    api.blob(`/account-statement/invoices/${id}/pdf/`),
+  invoicePdf: (id: number | string) => api.blob(`/account-statement/invoices/${id}/pdf/`),
 
   /** Hisobot Excel (blob). */
   statementExcel: (params: StatementFilters) =>
@@ -47,3 +46,4 @@ export interface PaginatedResponse<T> {
   previous: string | null
   results: T[]
 }
+
