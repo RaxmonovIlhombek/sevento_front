@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import type { CustomerCardListItem, Operation } from '../types'
-import { useAccountStatementCustomers, useOperations, useStatement } from '../hooks'
+import type { Operation } from '../types'
+import { useAccountStatementCustomers, useCustomerCard, useOperations, useStatement } from '../hooks'
 import { useAllBranches } from '@/features/settings'
 import { useAccountStatementStore } from '../store'
 import { CustomerCardView } from '../components/CustomerCard'
@@ -38,6 +38,7 @@ export function AccountStatementPage() {
     ? customers.data
     : (customers.data?.results ?? [])
   const customer = customerData.find((c) => c.id === filters.customer) ?? null
+  const customerCard = useCustomerCard(filters.customer, filters.branch)
 
   const handleOpenInvoice = (op: Operation) => {
     if (op.document_type === 'sale' && op.document_id) {
@@ -120,7 +121,13 @@ export function AccountStatementPage() {
 
       {filters.customer && (
         <>
-          <CustomerCardView card={customer as CustomerCardListItem} />
+          {customerCard.isPending ? (
+            <div className="flex h-32 items-center justify-center">
+              <span className="text-slate-500">{t('loading')}</span>
+            </div>
+          ) : customerCard.data ? (
+            <CustomerCardView card={customerCard.data} />
+          ) : null}
 
           {statement.isPending ? (
             <div className="h-32 flex items-center justify-center">
