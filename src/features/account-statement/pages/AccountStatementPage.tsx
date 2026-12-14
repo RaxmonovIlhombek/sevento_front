@@ -1,7 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import type { Operation } from '../types'
-import { useAccountStatementCustomers, useCustomerCard, useOperations, useStatement } from '../hooks'
+import {
+  useAccountStatementCustomers,
+  useCustomerCard,
+  useOperations,
+  useStatement,
+} from '../hooks'
 import { useAllBranches } from '@/features/settings'
 import { useAccountStatementStore } from '../store'
 import { CustomerCardView } from '../components/CustomerCard'
