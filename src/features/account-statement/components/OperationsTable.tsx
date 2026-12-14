@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next'
 import type { Operation } from '../types'
 import { formatMoney } from '../lib/format'
 import { type Column, DataTable, PageSpinner } from '@/shared/ui'
@@ -10,14 +9,12 @@ type OperationsTableProps = {
 }
 
 const TYPE_LABELS: Record<string, string> = {
-  SALE: "Sotuv",
+  SALE: 'Sotuv',
   PAYMENT: "To'lov",
-  RETURN: "Qaytarish",
+  RETURN: 'Qaytarish',
 }
 
 export function OperationsTable({ rows, loading, onRowClick }: OperationsTableProps) {
-  const { t } = useTranslation('account-statement')
-
   if (loading) return <PageSpinner />
 
   const columns: Column<Operation>[] = [
@@ -33,9 +30,7 @@ export function OperationsTable({ rows, loading, onRowClick }: OperationsTablePr
       header: 'Turi',
       className: 'whitespace-nowrap',
       cellClassName: 'text-sm',
-      render: (op) => (
-        <span className={cnType(op.type)}>{TYPE_LABELS[op.type]}</span>
-      ),
+      render: (op) => <span className={cnType(op.type)}>{TYPE_LABELS[op.type]}</span>,
     },
     {
       key: 'number',
@@ -62,14 +57,14 @@ export function OperationsTable({ rows, loading, onRowClick }: OperationsTablePr
       header: 'Kirim',
       className: 'text-right tabular-nums whitespace-nowrap',
       cellClassName: 'text-right text-sm tabular-nums',
-      render: (op) => (op.debit > 0 ? formatMoney(op.debit) : '—'),
+      render: (op) => (Number(op.debit) > 0 ? formatMoney(op.debit) : '—'),
     },
     {
       key: 'credit',
       header: 'Chiqim',
       className: 'text-right tabular-nums whitespace-nowrap',
       cellClassName: 'text-right text-sm tabular-nums',
-      render: (op) => (op.credit > 0 ? formatMoney(op.credit) : '—'),
+      render: (op) => (Number(op.credit) > 0 ? formatMoney(op.credit) : '—'),
     },
     {
       key: 'balance',
