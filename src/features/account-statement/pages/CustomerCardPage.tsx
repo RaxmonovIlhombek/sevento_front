@@ -14,8 +14,10 @@ export function CustomerCardPage() {
 
   const customer = useCustomerCard(id ?? undefined, undefined)
 
-  if (customer.isPending) return <div className="flex items-center justify-center h-64">{t('loading')}</div>
-  if (!customer.data) return <div className="flex items-center justify-center h-64">{t('customerNotFound')}</div>
+  if (customer.isPending)
+    return <div className="flex items-center justify-center h-64">{t('loading')}</div>
+  if (!customer.data)
+    return <div className="flex items-center justify-center h-64">{t('customerNotFound')}</div>
 
   const c = customer.data
   setFilters({ customer: c.id })
@@ -25,7 +27,9 @@ export function CustomerCardPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h1 className="text-xl font-semibold">{t('customerCard', { name: c.name })}</h1>
-          <p className="text-sm text-slate-500">{c.phone} · {c.tin || t('noTin')} · {c.address || t('noAddress')}</p>
+          <p className="text-sm text-slate-500">
+            {c.phone} · {c.tin || t('noTin')} · {c.address || t('noAddress')}
+          </p>
         </div>
       </div>
 
@@ -35,14 +39,16 @@ export function CustomerCardPage() {
 
       <Card className="p-4">
         <h2 className="mb-2 text-sm font-semibold">{t('statement')}</h2>
-        <StatementSummary statement={{
-          opening_balance: '0',
-          total_sales: c.total_sales,
-          total_payments: c.total_payments,
-          total_returns: c.total_returns,
-          closing_balance: c.outstanding_debt,
-          total_debt: c.outstanding_debt,
-        }} />
+        <StatementSummary
+          statement={{
+            opening_balance: '0',
+            total_sales: c.total_sales,
+            total_payments: c.total_payments,
+            total_returns: c.total_returns,
+            closing_balance: c.outstanding_debt,
+            total_debt: c.outstanding_debt,
+          }}
+        />
       </Card>
 
       <Card>
@@ -52,3 +58,4 @@ export function CustomerCardPage() {
     </div>
   )
 }
+
