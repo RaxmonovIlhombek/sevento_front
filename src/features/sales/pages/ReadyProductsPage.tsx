@@ -112,11 +112,7 @@ export function ReadyProductsPage() {
               className="h-8 w-14 rounded-md border border-slate-300 px-1.5 text-center text-sm tabular-nums"
               aria-label="Savatdagi miqdor"
             />
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={() => addToCart(p, '1')}
-            >
+            <Button size="sm" variant="secondary" onClick={() => addToCart(p, '1')}>
               +
             </Button>
           </div>
@@ -148,3 +144,4 @@ export function ReadyProductsPage() {
     </div>
   )
 }
+
