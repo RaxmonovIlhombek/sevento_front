@@ -16,13 +16,52 @@ export function InvoiceModal({ open, invoice, onClose, onPrint }: InvoiceModalPr
   if (!open || !invoice) return null
 
   const columns: Column<InvoiceItem>[] = [
-    { key: 'position', header: t('position'), cellClassName: 'text-center text-sm', render: (i) => i.position },
-    { key: 'product', header: t('product'), cellClassName: 'text-sm', render: (i) => `${i.product_name} (${i.product_sku})` },
-    { key: 'unit', header: t('unit'), cellClassName: 'text-sm text-slate-500', render: (i) => i.unit_code },
-    { key: 'qty', header: t('quantity'), className: 'text-right', cellClassName: 'text-right text-sm', render: (i) => i.quantity },
-    { key: 'price', header: t('unitPrice'), className: 'text-right', cellClassName: 'text-right text-sm', render: (i) => formatMoney(i.unit_price) },
-    { key: 'discount', header: t('discount'), className: 'text-right', cellClassName: 'text-right text-sm', render: (i) => formatMoney(i.discount_amount) },
-    { key: 'total', header: t('lineTotal'), className: 'text-right font-medium', cellClassName: 'text-right text-sm font-medium', render: (i) => formatMoney(i.line_total) },
+    {
+      key: 'position',
+      header: t('position'),
+      cellClassName: 'text-center text-sm',
+      render: (i) => i.position,
+    },
+    {
+      key: 'product',
+      header: t('product'),
+      cellClassName: 'text-sm',
+      render: (i) => `${i.product_name} (${i.product_sku})`,
+    },
+    {
+      key: 'unit',
+      header: t('unit'),
+      cellClassName: 'text-sm text-slate-500',
+      render: (i) => i.unit_code,
+    },
+    {
+      key: 'qty',
+      header: t('quantity'),
+      className: 'text-right',
+      cellClassName: 'text-right text-sm',
+      render: (i) => i.quantity,
+    },
+    {
+      key: 'price',
+      header: t('unitPrice'),
+      className: 'text-right',
+      cellClassName: 'text-right text-sm',
+      render: (i) => formatMoney(i.unit_price),
+    },
+    {
+      key: 'discount',
+      header: t('discount'),
+      className: 'text-right',
+      cellClassName: 'text-right text-sm',
+      render: (i) => formatMoney(i.discount_amount),
+    },
+    {
+      key: 'total',
+      header: t('lineTotal'),
+      className: 'text-right font-medium',
+      cellClassName: 'text-right text-sm font-medium',
+      render: (i) => formatMoney(i.line_total),
+    },
   ]
 
   return (
@@ -68,11 +107,10 @@ export function InvoiceModal({ open, invoice, onClose, onPrint }: InvoiceModalPr
           <Button variant="outline" onClick={onClose}>
             {t('actions.close')}
           </Button>
-          {onPrint && (
-            <Button onClick={onPrint}>{t('actions.print')}</Button>
-          )}
+          {onPrint && <Button onClick={onPrint}>{t('actions.print')}</Button>}
         </div>
       </div>
     </Modal>
   )
 }
+
