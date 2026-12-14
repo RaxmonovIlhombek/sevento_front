@@ -97,8 +97,12 @@ const reports = () => import('@/features/reports')
 const ReportsPage = lazy(() => reports().then((m) => ({ default: m.ReportsPage })))
 const ReportPage = lazy(() => reports().then((m) => ({ default: m.ReportPage })))
 const accountStatement = () => import('@/features/account-statement')
-const AccountStatementPage = lazy(() => accountStatement().then((m) => ({ default: m.AccountStatementPage })))
-const CustomerCardPage = lazy(() => accountStatement().then((m) => ({ default: m.CustomerCardPage })))
+const AccountStatementPage = lazy(() =>
+  accountStatement().then((m) => ({ default: m.AccountStatementPage })),
+)
+const CustomerCardPage = lazy(() =>
+  accountStatement().then((m) => ({ default: m.CustomerCardPage })),
+)
 const purchasing = () => import('@/features/purchasing')
 const PurchasesPage = lazy(() => purchasing().then((m) => ({ default: m.PurchasesPage })))
 const PurchaseFormPage = lazy(() => purchasing().then((m) => ({ default: m.PurchaseFormPage })))
@@ -168,9 +172,18 @@ export const router = createBrowserRouter([
       },
       { path: 'deliveries', element: <Navigate to="/fulfillment" replace /> },
       { path: 'cash', element: guarded('cashbox.view', <CashPage />) },
-      { path: 'account-statement', element: guarded('account-statement.view', <AccountStatementPage />) },
-      { path: 'account-statement/customers', element: guarded('account-statement.view', <AccountStatementPage />) },
-      { path: 'account-statement/customers/:id', element: guarded('account-statement.view', <CustomerCardPage />) },
+      {
+        path: 'account-statement',
+        element: guarded('account-statement.view', <AccountStatementPage />),
+      },
+      {
+        path: 'account-statement/customers',
+        element: guarded('account-statement.view', <AccountStatementPage />),
+      },
+      {
+        path: 'account-statement/customers/:id',
+        element: guarded('account-statement.view', <CustomerCardPage />),
+      },
       { path: 'customers', element: guarded('customers.view', <CustomersPage />) },
       { path: 'customers/:id', element: guarded('customers.view', <CustomerDetailPage />) },
       { path: 'debts', element: guarded('debts.view', <DebtsPage />) },
@@ -281,3 +294,4 @@ export const router = createBrowserRouter([
     ],
   },
 ])
+
