@@ -1,23 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import type { CustomerCardListItem, Operation } from '../types'
-import {
-  useAccountStatementCustomers,
-  useOperations,
-  useStatement,
-} from '../hooks'
+import { useAccountStatementCustomers, useOperations, useStatement } from '../hooks'
 import { useAllBranches } from '@/features/settings'
 import { useAccountStatementStore } from '../store'
 import { CustomerCardView } from '../components/CustomerCard'
 import { StatementSummary } from '../components/StatementSummary'
 import { OperationsTable } from '../components/OperationsTable'
-import {
-  Button,
-  Card,
-  Combobox,
-  Input,
-  Select,
-} from '@/shared/ui'
+import { Button, Card, Combobox, Input, Select } from '@/shared/ui'
 
 export function AccountStatementPage() {
   const { t } = useTranslation('account-statement')
@@ -26,10 +16,7 @@ export function AccountStatementPage() {
   const filters = useAccountStatementStore((s) => s.filters)
   const setFilters = useAccountStatementStore((s) => s.setFilters)
 
-  const customers = useAccountStatementCustomers(
-    { search: '', page: 1, page_size: 50 },
-    true
-  )
+  const customers = useAccountStatementCustomers({ search: '', page: 1, page_size: 50 }, true)
   const branches = useAllBranches()
   const branchList = branches.data ?? []
 
@@ -63,7 +50,9 @@ export function AccountStatementPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h1 className="text-xl font-semibold">Aktsiverka</h1>
-          <p className="text-sm text-slate-500">Mijozlar bilan o‘zaro hisob-kitoblarni solishtirish</p>
+          <p className="text-sm text-slate-500">
+            Mijozlar bilan o‘zaro hisob-kitoblarni solishtirish
+          </p>
         </div>
       </div>
 
@@ -168,3 +157,4 @@ export function AccountStatementPage() {
     </div>
   )
 }
+
